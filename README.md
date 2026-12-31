@@ -148,7 +148,7 @@ Keep the S3 bucket, both Lambda functions, Glue and Athena in the same AWS regio
 
 ## Example queries
 
-Every run saves the full playlist again, so the tables contain repeated rows. These queries use `DISTINCT` to count each song once. The results come from the first 50 songs of a Christmas playlist.
+Every run saves the full playlist again, so the tables contain repeated rows. These queries use `DISTINCT` to count each song once. The results come from 50 songs copied from Spotify's Top Songs Global playlist into my own playlist in December 2026. Spotify's API only returns songs from playlists you own or collaborate on.
 
 **Which artists appear most?**
 
@@ -169,7 +169,7 @@ LIMIT 5;
 | Michael Bublé | 2 |
 | Nat King Cole | 2 |
 
-**Which decades are the songs from?**
+**Which decades are the albums from?**
 
 ```sql
 WITH dated AS (
