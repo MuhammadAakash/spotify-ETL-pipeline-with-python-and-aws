@@ -202,6 +202,7 @@ ORDER BY decade;
 | The S3 trigger never runs | The prefix doesn't match the file path exactly. Check it for extra spaces. |
 | Athena shows the column names as the first row | The crawler missed the header, which happens when every column is text. Use the classifier in step 5, or run `ALTER TABLE artist_data SET TBLPROPERTIES ('skip.header.line.count' = '1');` |
 | Athena says `No output location provided` | Set a query result location (step 6). |
+| `INVALID_CAST_ARGUMENT: Value cannot be cast to date` | A name contains a comma, so the row was split in the wrong place. Use the classifier in step 5, delete the tables, then run a new crawler. |
 
 ## Limitations and next steps
 
